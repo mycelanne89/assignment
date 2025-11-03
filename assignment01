@@ -1,0 +1,29 @@
+def get_student_data():
+    students = []
+    for i in range(3):
+        name = input(f"Enter the name of student {i+1}: ")
+        marks = []
+        for j in range(3):
+            mark = float(input(f"Enter mark {j+1} for {name}: "))
+            marks.append(mark)
+        average = sum(marks) / len(marks)
+        status = "Passed" if average >= 50 else "Failed"
+        students.append({
+            "name": name,
+            "marks": marks,
+            "average": average,
+            "status": status
+        })
+    return students
+
+def display_results(students):
+    print("\nStudent Results:")
+    for student in students:
+        print(f"Name: {student['name']}")
+        print(f"Marks: {student['marks']}")
+        print(f"Average: {student['average']:.2f}")
+        print(f"Status: {student['status']}\n")
+
+# Main program
+student_data = get_student_data()
+display_results(student_data)
